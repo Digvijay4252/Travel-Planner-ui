@@ -1,0 +1,78 @@
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Budget</p>
+    <h1>{{ trip?.destination || 'Trip' }} costs</h1>
+    <p class="muted">Track spending by category and estimate cost per traveler.</p>
+  </div>
+  <a [routerLink]="['/trips', tripId]">Back to trip</a>
+</section>
+
+<section class="summary-grid">
+  <div class="panel stat"><span>Total Budget</span><strong>{{ summary.totalAmount | currency:currency }}</strong></div>
+  <div class="panel stat"><span>Cost per Person</span><strong>{{ summary.costPerPerson | currency:currency }}</strong></div>
+  <div class="panel stat"><span>Largest Category</span><strong>{{ largestCategory }}</strong></div>
+</section>
+
+<section class="layout">
+  <div class="panel">
+    <h2>Expenses</h2>
+    <div class="table-wrap" *ngIf="expenses.length; else emptyExpenses">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let expense of expenses">
+            <td><span class="badge">{{ expense.category }}</span></td>
+            <td>{{ expense.title }}</td>
+            <td>{{ expense.amount | currency:(expense.currency || currency) }}</td>
+            <td>{{ expense.date | date:'mediumDate' }}</td>
+            <td><button type="button" class="danger-button" (click)="deleteExpense(expense)">Delete</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ng-template #emptyExpenses>
+      <p class="muted">No expenses yet.</p>
+    </ng-template>
+  </div>
+
+  <form class="panel expense-form" [formGroup]="form" (ngSubmit)="saveExpense()">
+    <h2>Add Expense</h2>
+    <label>Category
+      <select formControlName="category">
+        <option value="flight">Flight</option>
+        <option value="accommodation">Accommodation</option>
+        <option value="food">Food</option>
+        <option value="activities">Activities</option>
+        <option value="transport">Transport</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+    <label>Title
+      <input formControlName="title" placeholder="Hotel, lunch, train tickets..." />
+    </label>
+    <div class="form-grid">
+      <label>Amount
+        <input formControlName="amount" type="number" min="0" />
+      </label>
+      <label>Currency
+        <input formControlName="currency" maxlength="3" />
+      </label>
+    </div>
+    <label>Date
+      <input formControlName="date" type="date" />
+    </label>
+    <label>Notes
+      <textarea formControlName="notes" rows="4"></textarea>
+    </label>
+    <button class="primary-button" type="submit" [disabled]="form.invalid || loading">Add Expense</button>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </form>
+</section>

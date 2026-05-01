@@ -1,0 +1,15 @@
+<nav class="app-shell">
+  <a class="brand" routerLink="/dashboard">
+    <span class="brand-mark">TP</span>
+    <span>Travel Planner</span>
+  </a>
+  <div class="nav-links">
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/trips/create" routerLinkActive="active" *ngIf="isAuth$ | async">New Trip</a>
+    <button type="button" class="ghost-button" (click)="logout()" *ngIf="isAuth$ | async">Logout</button>
+    <a routerLink="/login" routerLinkActive="active" *ngIf="!(isAuth$ | async)">Login</a>
+  </div>
+</nav>
+<main class="page-shell">
+  <router-outlet></router-outlet>
+</main>

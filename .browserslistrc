@@ -1,0 +1,18 @@
+# This file is used by the build system to adjust CSS and JS output to support the specified browsers below.
+
+# For additional information regarding the format and rules of this file, see the browserslist docs:
+
+# https://github.com/browserslist/browserslist
+
+# For the best browser support in the industry, use this default.
+
+# If you do not want to support Internet Explorer at all, you can use:
+
+# last 2 Chrome versions, last 2 Firefox versions, last 2 Safari versions, last 2 Edge versions.
+
+last 2 Chrome versions
+last 2 Firefox versions
+last 2 Edge versions
+last 2 Safari versions
+last 2 iOS versions
+Firefox ESR

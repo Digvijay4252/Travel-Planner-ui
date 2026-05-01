@@ -1,0 +1,64 @@
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Itinerary</p>
+    <h1>{{ trip?.destination || 'Trip' }}</h1>
+    <p class="muted">Build a day-by-day plan with times, categories, and locations.</p>
+  </div>
+  <a [routerLink]="['/trips', tripId]">Back to trip</a>
+</section>
+
+<section class="layout">
+  <div class="days">
+    <article class="panel day-card" *ngFor="let day of displayDays">
+      <header>
+        <div>
+          <h2>Day {{ day.day }}</h2>
+          <p class="muted">{{ day.date | date:'EEE, MMM d' }}</p>
+        </div>
+        <button type="button" (click)="selectDay(day)">Add Activity</button>
+      </header>
+
+      <div class="activity-list" *ngIf="day.activities.length; else emptyDay">
+        <div class="activity" *ngFor="let activity of day.activities">
+          <time>{{ activity.time || 'Any time' }}</time>
+          <div>
+            <strong>{{ activity.title }}</strong>
+            <p class="muted">{{ activity.location || activity.category }}</p>
+          </div>
+          <span>{{ activity.category }}</span>
+        </div>
+      </div>
+      <ng-template #emptyDay>
+        <p class="muted">No activities planned yet.</p>
+      </ng-template>
+    </article>
+  </div>
+
+  <form class="panel activity-form" [formGroup]="form" (ngSubmit)="saveActivity()">
+    <h2>Add Activity</h2>
+    <p class="muted">Day {{ selectedDay?.day || 1 }}</p>
+    <label>Time
+      <input formControlName="time" type="time" />
+    </label>
+    <label>Title
+      <input formControlName="title" placeholder="Museum visit, dinner, train..." />
+    </label>
+    <label>Category
+      <select formControlName="category">
+        <option value="sightseeing">Sightseeing</option>
+        <option value="food">Food</option>
+        <option value="travel">Travel</option>
+        <option value="accommodation">Accommodation</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+    <label>Location
+      <input formControlName="location" placeholder="Address or place name" />
+    </label>
+    <label>Description
+      <textarea formControlName="description" rows="4" placeholder="Notes"></textarea>
+    </label>
+    <button class="primary-button" type="submit" [disabled]="form.invalid || loading">Save Activity</button>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </form>
+</section>

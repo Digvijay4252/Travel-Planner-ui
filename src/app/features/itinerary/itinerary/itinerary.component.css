@@ -1,0 +1,91 @@
+.eyebrow {
+  color: #0f766e;
+  font-weight: 800;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.layout {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+.days {
+  display: grid;
+  gap: 14px;
+}
+
+.day-card header {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.day-card h2,
+.activity-form h2 {
+  margin: 0;
+}
+
+.activity-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.activity {
+  align-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 86px minmax(0, 1fr) auto;
+  padding: 12px;
+}
+
+.activity time {
+  color: #0f766e;
+  font-weight: 900;
+}
+
+.activity strong {
+  display: block;
+}
+
+.activity p {
+  margin: 4px 0 0;
+}
+
+.activity span {
+  background: #f3f4f6;
+  border-radius: 999px;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 8px;
+}
+
+.activity-form {
+  align-self: start;
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: 86px;
+}
+
+@media (max-width: 880px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-form {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .activity {
+    grid-template-columns: 1fr;
+  }
+}

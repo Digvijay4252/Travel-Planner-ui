@@ -1,0 +1,36 @@
+<section class="hero" *ngIf="trip">
+  <div>
+    <p class="eyebrow">{{ trip.status }}</p>
+    <h1>{{ trip.destination }}</h1>
+    <p>{{ trip.startDate | date:'fullDate' }} - {{ trip.endDate | date:'fullDate' }}</p>
+  </div>
+  <span>{{ trip.numberOfTravelers }} traveler{{ trip.numberOfTravelers === 1 ? '' : 's' }}</span>
+</section>
+
+<section class="tabs" *ngIf="trip">
+  <a [routerLink]="['/trips', trip._id]">Overview</a>
+  <a [routerLink]="['/trips', trip._id, 'itinerary']">Itinerary</a>
+  <a [routerLink]="['/trips', trip._id, 'budget']">Budget</a>
+</section>
+
+<section class="detail-grid" *ngIf="trip">
+  <article class="panel">
+    <h2>Trip Summary</h2>
+    <dl>
+      <div><dt>Destination</dt><dd>{{ trip.destination }}</dd></div>
+      <div><dt>Dates</dt><dd>{{ trip.startDate | date:'mediumDate' }} - {{ trip.endDate | date:'mediumDate' }}</dd></div>
+      <div><dt>Status</dt><dd>{{ trip.status | titlecase }}</dd></div>
+      <div><dt>Travelers</dt><dd>{{ trip.numberOfTravelers }}</dd></div>
+    </dl>
+  </article>
+
+  <aside class="panel action-panel">
+    <h2>Actions</h2>
+    <a class="primary-link" [routerLink]="['/trips', trip._id, 'edit']">Edit trip</a>
+    <a [routerLink]="['/trips', trip._id, 'itinerary']">Plan itinerary</a>
+    <a [routerLink]="['/trips', trip._id, 'budget']">Track budget</a>
+    <button class="danger-button" type="button" (click)="deleteTrip()">Delete trip</button>
+  </aside>
+</section>
+
+<p class="error" *ngIf="error">{{ error }}</p>

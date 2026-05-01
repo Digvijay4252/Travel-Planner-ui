@@ -1,0 +1,21 @@
+<div class="auth-page">
+  <section class="auth-card">
+  <p class="eyebrow">Welcome back</p>
+  <h1>Plan your next trip with less chaos.</h1>
+  <p class="muted">Sign in to manage trips, itineraries, and budgets from one place.</p>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Email
+      <input formControlName="email" placeholder="you@example.com" type="email" />
+    </label>
+    <small class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">Enter a valid email.</small>
+    <label>Password
+      <input formControlName="password" placeholder="Your password" type="password" />
+    </label>
+    <button class="primary-button" type="submit" [disabled]="form.invalid || loading">
+      {{ loading ? 'Signing in...' : 'Login' }}
+    </button>
+    <p *ngIf="error" class="error">{{ error }}</p>
+    <p class="muted">New here? <a routerLink="/register">Create an account</a></p>
+  </form>
+  </section>
+</div>

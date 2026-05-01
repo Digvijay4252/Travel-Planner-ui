@@ -1,0 +1,49 @@
+<section class="page-header">
+  <div>
+    <p class="eyebrow">{{ tripId ? 'Edit trip' : 'New trip' }}</p>
+    <h1>{{ tripId ? 'Update trip details' : 'Create a trip' }}</h1>
+    <p class="muted">Add the core details first. Itinerary and budget come next.</p>
+  </div>
+  <a routerLink="/dashboard">Back to dashboard</a>
+</section>
+
+<form class="panel trip-form" [formGroup]="form" (ngSubmit)="submit()">
+  <label>Destination
+    <input formControlName="destination" placeholder="Paris, Tokyo, New York..." />
+  </label>
+
+  <div class="form-grid">
+    <label>Start Date
+      <input formControlName="startDate" type="date" />
+    </label>
+    <label>End Date
+      <input formControlName="endDate" type="date" />
+    </label>
+  </div>
+  <small class="error" *ngIf="form.touched && form.hasError('invalidDateRange')">End date must be after start date.</small>
+
+  <div class="form-grid">
+    <label>Travelers
+      <input formControlName="numberOfTravelers" type="number" min="1" />
+    </label>
+    <label>Status
+      <select formControlName="status">
+        <option value="upcoming">Upcoming</option>
+        <option value="ongoing">Ongoing</option>
+        <option value="completed">Completed</option>
+      </select>
+    </label>
+  </div>
+
+  <label>Cover Image URL
+    <input formControlName="coverImage" placeholder="https://..." />
+  </label>
+
+  <div class="actions">
+    <button class="primary-button" type="submit" [disabled]="form.invalid || loading">
+      {{ loading ? 'Saving...' : 'Save Trip' }}
+    </button>
+    <a *ngIf="tripId" [routerLink]="['/trips', tripId]">Cancel</a>
+  </div>
+  <p *ngIf="error" class="error">{{ error }}</p>
+</form>

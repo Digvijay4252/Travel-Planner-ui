@@ -1,0 +1,27 @@
+<div class="auth-page">
+  <section class="auth-card">
+  <p class="eyebrow">Start planning</p>
+  <h1>Create your Travel Planner account.</h1>
+  <p class="muted">Save trips, daily plans, and expense summaries as your route takes shape.</p>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Name
+      <input formControlName="name" placeholder="Your name" />
+    </label>
+    <label>Email
+      <input formControlName="email" placeholder="you@example.com" type="email" />
+    </label>
+    <label>Password
+      <input formControlName="password" placeholder="At least 6 characters" type="password" />
+    </label>
+    <label>Confirm Password
+      <input formControlName="confirmPassword" placeholder="Repeat password" type="password" />
+    </label>
+    <small class="error" *ngIf="form.touched && form.hasError('passwordsMismatch')">Passwords must match.</small>
+    <button class="primary-button" type="submit" [disabled]="form.invalid || loading">
+      {{ loading ? 'Creating account...' : 'Register' }}
+    </button>
+    <p *ngIf="error" class="error">{{ error }}</p>
+    <p class="muted">Already have an account? <a routerLink="/login">Login</a></p>
+  </form>
+  </section>
+</div>

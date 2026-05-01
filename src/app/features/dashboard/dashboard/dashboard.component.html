@@ -1,0 +1,58 @@
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Your workspace</p>
+    <h1>Trips</h1>
+    <p class="muted">Track upcoming plans, active routes, and completed adventures.</p>
+  </div>
+  <a class="primary-link" routerLink="/trips/create">New Trip</a>
+</section>
+
+<section class="stats-grid">
+  <div class="panel stat">
+    <span>Total trips</span>
+    <strong>{{ totalTrips }}</strong>
+  </div>
+  <div class="panel stat">
+    <span>Upcoming</span>
+    <strong>{{ countByStatus('upcoming') }}</strong>
+  </div>
+  <div class="panel stat">
+    <span>Completed</span>
+    <strong>{{ countByStatus('completed') }}</strong>
+  </div>
+</section>
+
+<div class="filter-row" aria-label="Trip filters">
+  <button type="button" *ngFor="let option of filters" [class.active]="filter === option" (click)="setFilter(option)">
+    {{ option | titlecase }}
+  </button>
+</div>
+
+<div class="empty-state" *ngIf="!loading && trips.length === 0">
+  <h3>No trips yet</h3>
+  <p class="muted">Create your first trip and start shaping the itinerary.</p>
+  <a class="primary-link" routerLink="/trips/create">Create trip</a>
+</div>
+
+<div class="trip-grid" *ngIf="trips.length > 0">
+  <article class="trip-card" *ngFor="let trip of trips">
+    <div class="cover" [style.backgroundImage]="trip.coverImage ? 'url(' + trip.coverImage + ')' : null">
+      <span *ngIf="!trip.coverImage">{{ trip.destination.slice(0, 2).toUpperCase() }}</span>
+    </div>
+    <div class="trip-body">
+      <div class="trip-title-row">
+        <h2>{{ trip.destination }}</h2>
+        <span class="status" [class]="trip.status">{{ trip.status }}</span>
+      </div>
+      <p class="muted">{{ trip.startDate | date:'mediumDate' }} - {{ trip.endDate | date:'mediumDate' }}</p>
+      <p>{{ trip.numberOfTravelers }} traveler{{ trip.numberOfTravelers === 1 ? '' : 's' }}</p>
+      <div class="card-actions">
+        <a [routerLink]="['/trips', trip._id]">Details</a>
+        <a [routerLink]="['/trips', trip._id, 'itinerary']">Itinerary</a>
+        <a [routerLink]="['/trips', trip._id, 'budget']">Budget</a>
+      </div>
+    </div>
+  </article>
+</div>
+
+<p class="error" *ngIf="error">{{ error }}</p>
